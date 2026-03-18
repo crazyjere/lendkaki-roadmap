@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lendkaki · Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:       #07090f;
+  --surface:  #0e1220;
+  --card:     #131929;
+  --border:   #1c2640;
+  --accent:   #f5a623;
+  --accent2:  #e8630a;
+  --blue:     #4080ff;
+  --text:     #dde4f0;
+  --muted:    #5a6a8a;
+  --done:     #22c55e;
+  --progress: #4080ff;
+  --upcoming: #f5a623;
+  --planned:  #9b6dff;
+  --r:        12px;
+  --hf:       'Syne', sans-serif;
+  --bf:       'DM Sans', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--bf);font-size:15px;
+  min-height:100vh;overflow-x:hidden;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(64,128,255,0.07),transparent);
+}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(7,9,15,0.88);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 28px;height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:grid;place-items:center;
+  font-family:var(--hf);font-weight:800;font-size:16px;color:#000;
+  box-shadow:0 0 18px rgba(245,166,35,0.35);flex-shrink:0;
+}
+.logo-name{font-family:var(--hf);font-weight:800;font-size:19px;letter-spacing:-.4px;color:var(--text)}
+.logo-sub{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-left:2px}
+.header-right{display:flex;align-items:center;gap:10px}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 16px;border-radius:8px;border:none;cursor:pointer;
+  font-family:var(--bf);font-size:13.5px;font-weight:500;
+  transition:all .18s ease;line-height:1;white-space:nowrap;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#000;font-weight:700;
+  box-shadow:0 2px 14px rgba(245,166,35,0.28);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 22px rgba(245,166,35,0.4)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--text);border-color:var(--muted);background:rgba(255,255,255,0.04)}
+.btn-danger{background:rgba(239,68,68,0.1);color:#ef4444;border:1px solid rgba(239,68,68,0.25)}
+.btn-danger:hover{background:rgba(239,68,68,0.2)}
+.btn-sm{padding:5px 11px;font-size:12px}
+.btn-icon{
+  width:36px;height:36px;padding:0;border-radius:8px;
+  background:transparent;border:1px solid var(--border);color:var(--muted);
+  cursor:pointer;display:grid;place-items:center;transition:all .18s;flex-shrink:0;
+}
+.btn-icon:hover{color:var(--text);border-color:var(--muted);background:rgba(255,255,255,0.04)}
+.btn-icon svg{width:16px;height:16px;display:block}
+
+/* SETUP SCREEN */
+#setup-screen{
+  position:fixed;inset:0;z-index:999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.setup-box{
+  width:500px;max-width:100%;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:40px;
+  animation:fadeUp .4s ease both;
+}
+.setup-box h2{font-family:var(--hf);font-size:24px;font-weight:800;margin-bottom:6px}
+.setup-box > p{color:var(--muted);font-size:14px;margin-bottom:26px;line-height:1.65}
+.setup-steps{margin-bottom:26px;display:flex;flex-direction:column;gap:10px}
+.setup-step{
+  display:flex;gap:12px;align-items:flex-start;
+  background:rgba(64,128,255,0.05);border:1px solid rgba(64,128,255,0.14);
+  border-radius:10px;padding:12px 14px;font-size:13px;color:var(--text);line-height:1.6;
+}
+.step-num{
+  min-width:22px;height:22px;border-radius:50%;
+  background:var(--blue);color:#fff;font-weight:700;font-size:11px;
+  display:grid;place-items:center;margin-top:1px;flex-shrink:0;
+}
+.setup-step a{color:var(--accent);text-decoration:none}
+.setup-step a:hover{text-decoration:underline}
+.setup-step code{background:rgba(255,255,255,0.08);padding:1px 6px;border-radius:4px;font-size:12px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.9px}
+.field input,.field textarea,.field select{
+  width:100%;background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:10px 13px;color:var(--text);font-family:var(--bf);font-size:14px;
+  outline:none;transition:border-color .15s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
+.field textarea{resize:vertical;min-height:90px;line-height:1.65}
+.field select{cursor:pointer}
+.field select option{background:var(--surface)}
+
+/* MAIN */
+main{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:36px 24px 100px}
+.page-title{margin-bottom:34px}
+.page-title h1{font-family:var(--hf);font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.2}
+.page-title h1 span{color:var(--accent)}
+.page-title p{color:var(--muted);margin-top:6px;font-size:13.5px}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px}
+.stat-label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.stat-value{font-family:var(--hf);font-size:30px;font-weight:800}
+.stat-value.c-done{color:var(--done)}
+.stat-value.c-prog{color:var(--progress)}
+.stat-value.c-up{color:var(--upcoming)}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px;flex-wrap:wrap}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{
+  padding:6px 14px;border-radius:99px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);font-family:var(--bf);font-size:12.5px;
+  cursor:pointer;transition:all .15s;
+}
+.filter-btn:hover{background:var(--surface);color:var(--text);border-color:var(--muted)}
+.filter-btn.active{background:var(--surface);color:var(--text);border-color:var(--muted);font-weight:600}
+#year-select{
+  padding:7px 12px;font-size:13px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);border-radius:8px;cursor:pointer;outline:none;font-family:var(--bf);
+}
+
+/* TIMELINE */
+.month-group{margin-bottom:4px}
+.month-header{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 0 7px;cursor:pointer;user-select:none;
+}
+.month-label{font-family:var(--hf);font-size:12.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.month-header.has-milestones .month-label{color:var(--text)}
+.month-line{flex:1;height:1px;background:var(--border)}
+.month-count{font-size:11px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.milestones-list{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+
+/* CARD */
+.milestone-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px 22px;
+  display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+  animation:fadeUp .25s ease both;
+  position:relative;overflow:hidden;
+}
+.milestone-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.milestone-card.status-done::before{background:var(--done)}
+.milestone-card.status-in-progress::before{background:var(--progress)}
+.milestone-card.status-upcoming::before{background:var(--upcoming)}
+.milestone-card.status-planned::before{background:var(--planned)}
+.milestone-card:hover{border-color:rgba(255,255,255,0.1);transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,0,0,0.25)}
+.milestone-title{font-family:var(--hf);font-size:15.5px;font-weight:700;letter-spacing:-.2px;margin-bottom:5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.status-badge{font-family:var(--bf);font-size:11px;font-weight:500;padding:3px 9px;border-radius:99px;letter-spacing:.2px;white-space:nowrap}
+.badge-done{background:rgba(34,197,94,0.12);color:var(--done);border:1px solid rgba(34,197,94,0.22)}
+.badge-in-progress{background:rgba(64,128,255,0.12);color:var(--progress);border:1px solid rgba(64,128,255,0.22)}
+.badge-upcoming{background:rgba(245,166,35,0.12);color:var(--upcoming);border:1px solid rgba(245,166,35,0.22)}
+.badge-planned{background:rgba(155,109,255,0.12);color:var(--planned);border:1px solid rgba(155,109,255,0.22)}
+.milestone-date{font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.milestone-notes{font-size:13.5px;color:rgba(221,228,240,0.68);line-height:1.72;white-space:pre-wrap;word-break:break-word}
+.card-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.expand-btn{margin-top:8px;font-size:12px;color:var(--blue);background:none;border:none;cursor:pointer;padding:0;font-family:var(--bf)}
+.expand-btn:hover{text-decoration:underline}
+
+/* MODAL */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(8px);
+  z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;
+  animation:fadeIn .15s ease;
+}
+.modal{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:32px;width:500px;max-width:100%;max-height:88vh;overflow-y:auto;
+  animation:fadeUp .2s ease both;
+}
+.modal h3{font-family:var(--hf);font-size:20px;font-weight:800;margin-bottom:22px}
+.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* EMPTY */
+.no-milestones{text-align:center;padding:80px 20px;color:var(--muted)}
+.no-milestones h3{font-family:var(--hf);font-size:22px;color:var(--text);margin-bottom:8px}
+.no-milestones p{font-size:14px;margin-bottom:24px}
+
+/* SYNC */
+.sync-status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:var(--done);flex-shrink:0}
+.sync-dot.syncing{background:var(--upcoming);animation:pulse 1s infinite}
+.sync-dot.error{background:#ef4444}
+
+/* TOAST */
+#toast{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast-item{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:12px 18px;font-size:13.5px;min-width:220px;
+  display:flex;align-items:center;gap:10px;pointer-events:all;
+  animation:slideIn .2s ease;box-shadow:0 8px 28px rgba(0,0,0,0.45);
+}
+.toast-item.success{border-left:3px solid var(--done)}
+.toast-item.error{border-left:3px solid #ef4444}
+.toast-item.info{border-left:3px solid var(--blue)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .stats-row{grid-template-columns:1fr 1fr}
+  .row-2{grid-template-columns:1fr}
+  main{padding:24px 14px 60px}
+  header{padding:0 14px}
+  .logo-sub{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SETUP SCREEN ══ -->
+<div id="setup-screen">
+  <div class="setup-box">
+    <h2>🚀 Connect Your Roadmap</h2>
+    <p>Uses <strong style="color:var(--accent)">GitHub Gist</strong> to sync milestones across all editors — free, reliable, no server needed. Everyone shares the same Gist.</p>
+    <div class="setup-steps">
+      <div class="setup-step">
+        <span class="step-num">1</span>
+        <span>Go to <a href="https://github.com/settings/tokens" target="_blank">github.com/settings/tokens</a> → <strong>Generate new token (classic)</strong> → tick only the <strong><code>gist</code></strong> scope → generate and copy the token.</span>
+      </div>
+      <div class="setup-step">
+        <span class="step-num">2</span>
+        <span>Go to <a href="https://gist.github.com" target="_blank">gist.github.com</a> → create a new gist. Filename: <code>roadmap.json</code>, content: <code>{}</code>, set to <strong>Public</strong> → click <strong>Create public gist</strong>. Copy the <strong>Gist ID</strong> from the URL.</span>
+      </div>
+      <div class="setup-step">
+        <span class="step-num">3</span>
+        <span>Share your <strong>Gist ID + Token</strong> with all co-editors. Each person enters them once — everyone edits the same live roadmap.</span>
+      </div>
+    </div>
+    <div class="field">
+      <label>GitHub Personal Access Token</label>
+      <input type="password" id="setup-token" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off"/>
+    </div>
+    <div class="field">
+      <label>Gist ID</label>
+      <input type="text" id="setup-gist" placeholder="e.g. a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4" autocomplete="off"/>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:15px;padding:11px" onclick="saveSetup()">
+      Connect Roadmap →
+    </button>
+    <p style="text-align:center;margin-top:14px;font-size:12px;color:var(--muted)">Your credentials stay in your browser only.</p>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-icon">LK</div>
+    <div>
+      <span class="logo-name">Lendkaki</span>
+      <span class="logo-sub"> · Roadmap</span>
+    </div>
+  </a>
+  <div class="header-right">
+    <div class="sync-status">
+      <div class="sync-dot" id="sync-dot"></div>
+      <span id="sync-text">Synced</span>
+    </div>
+    <button class="btn-icon" title="Refresh from cloud" onclick="loadData()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    </button>
+    <button class="btn-icon" title="Settings" onclick="openSettings()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <button class="btn btn-primary" onclick="openAddModal(null)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Milestone
+    </button>
+  </div>
+</header>
+
+<!-- ══ MAIN ══ -->
+<main id="main-content" style="display:none">
+  <div class="page-title">
+    <h1>Product <span>Roadmap</span></h1>
+    <p>Add, manage, and share Lendkaki's milestones — synced live across your team via GitHub Gist.</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Total</div>
+      <div class="stat-value" id="stat-total">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Done</div>
+      <div class="stat-value c-done" id="stat-done">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">In Progress</div>
+      <div class="stat-value c-prog" id="stat-progress">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Upcoming</div>
+      <div class="stat-value c-up" id="stat-upcoming">0</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-btn" onclick="setFilter('planned',this)">Planned</button>
+      <button class="filter-btn" onclick="setFilter('upcoming',this)">Upcoming</button>
+      <button class="filter-btn" onclick="setFilter('in-progress',this)">In Progress</button>
+      <button class="filter-btn" onclick="setFilter('done',this)">Done</button>
+    </div>
+    <select id="year-select" onchange="renderTimeline()"></select>
+  </div>
+
+  <div id="timeline"></div>
+</main>
+
+<div id="toast"></div>
+
+<!-- ══ ADD / EDIT MODAL ══ -->
+<div id="modal" class="modal-backdrop" style="display:none" onclick="closeModalOnBg(event)">
+  <div class="modal">
+    <h3 id="modal-title">New Milestone</h3>
+    <div class="field">
+      <label>Milestone Title *</label>
+      <input type="text" id="m-title" placeholder="e.g. Launch MVP, Investor Pitch, Beta Release…"/>
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label>Month &amp; Year *</label>
+        <input type="month" id="m-date"/>
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="m-status">
+          <option value="planned">📋 Planned</option>
+          <option value="upcoming">🎯 Upcoming</option>
+          <option value="in-progress">🔵 In Progress</option>
+          <option value="done">✅ Done</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Notes / Things To Do</label>
+      <textarea id="m-notes" rows="5" placeholder="Describe what needs to happen — tasks, goals, links, dependencies…"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="save-btn" onclick="saveMilestone()">Save Milestone</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SETTINGS MODAL ══ -->
+<div id="settings-modal" class="modal-backdrop" style="display:none" onclick="closeSettingsOnBg(event)">
+  <div class="modal">
+    <h3>⚙️ Settings</h3>
+    <p style="color:var(--muted);font-size:13.5px;margin-bottom:22px;line-height:1.6">Update credentials. All editors must use the same Gist ID and GitHub token to share the same roadmap.</p>
+    <div class="field">
+      <label>GitHub Personal Access Token</label>
+      <input type="password" id="s-token" autocomplete="off"/>
+    </div>
+    <div class="field">
+      <label>Gist ID</label>
+      <input type="text" id="s-gist" autocomplete="off"/>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger btn-sm" style="margin-right:auto" onclick="resetApp()">Reset Credentials</button>
+      <button class="btn btn-ghost" onclick="closeSettings()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSettings()">Save &amp; Reconnect</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────
+let milestones = [];
+let editingId  = null;
+let currentFilter = 'all';
+let collapsed  = {};
+
+const MONTHS = ['January','February','March','April','May','June',
+                'July','August','September','October','November','December'];
+
+// ── CREDENTIALS ───────────────────────────────────────
+const getToken = () => localStorage.getItem('lk_token') || '';
+const getGist  = () => localStorage.getItem('lk_gist')  || '';
+
+function checkSetup() {
+  if (getToken() && getGist()) {
+    document.getElementById('setup-screen').style.display = 'none';
+    document.getElementById('main-content').style.display = 'block';
+    loadData();
+  }
+}
+
+function saveSetup() {
+  const t = document.getElementById('setup-token').value.trim();
+  const g = document.getElementById('setup-gist').value.trim();
+  if (!t || !g) { toast('Please fill in both fields.', 'error'); return; }
+  localStorage.setItem('lk_token', t);
+  localStorage.setItem('lk_gist',  g);
+  document.getElementById('setup-screen').style.display = 'none';
+  document.getElementById('main-content').style.display = 'block';
+  loadData();
+}
+
+function openSettings() {
+  document.getElementById('s-token').value = getToken();
+  document.getElementById('s-gist').value  = getGist();
+  document.getElementById('settings-modal').style.display = 'flex';
+}
+function closeSettings()           { document.getElementById('settings-modal').style.display = 'none'; }
+function closeSettingsOnBg(e)      { if (e.target.id === 'settings-modal') closeSettings(); }
+
+function saveSettings() {
+  const t = document.getElementById('s-token').value.trim();
+  const g = document.getElementById('s-gist').value.trim();
+  if (!t || !g) { toast('Please fill in both fields.', 'error'); return; }
+  localStorage.setItem('lk_token', t);
+  localStorage.setItem('lk_gist',  g);
+  closeSettings();
+  toast('Settings saved. Reconnecting…', 'info');
+  loadData();
+}
+
+function resetApp() {
+  if (!confirm('Remove credentials from this browser?\nYour Gist data is NOT deleted.')) return;
+  localStorage.removeItem('lk_token');
+  localStorage.removeItem('lk_gist');
+  location.reload();
+}
+
+// ── GITHUB GIST API ───────────────────────────────────
+const GIST_URL  = () => `https://api.github.com/gists/${getGist()}`;
+const GH_HEADERS = () => ({
+  'Authorization': `token ${getToken()}`,
+  'Accept':        'application/vnd.github.v3+json',
+  'Content-Type':  'application/json'
+});
+
+function setSyncStatus(state) {
+  const dot = document.getElementById('sync-dot');
+  const txt = document.getElementById('sync-text');
+  dot.className = 'sync-dot' + (state==='syncing'?' syncing':state==='error'?' error':'');
+  txt.textContent = state==='syncing' ? 'Syncing…' : state==='error' ? 'Sync failed' : 'Synced';
+}
+
+async function loadData() {
+  setSyncStatus('syncing');
+  try {
+    const res = await fetch(GIST_URL(), { headers: GH_HEADERS() });
+    if (!res.ok) throw new Error(`GitHub API ${res.status}: ${res.statusText}`);
+    const gist = await res.json();
+    const raw  = gist.files?.['roadmap.json']?.content || '{}';
+    const data = JSON.parse(raw);
+    milestones = Array.isArray(data.milestones) ? data.milestones : [];
+    setSyncStatus('ok');
+    renderAll();
+  } catch(e) {
+    setSyncStatus('error');
+    toast('Load failed: ' + e.message, 'error');
+  }
+}
+
+async function saveData() {
+  setSyncStatus('syncing');
+  try {
+    const res = await fetch(GIST_URL(), {
+      method:  'PATCH',
+      headers: GH_HEADERS(),
+      body: JSON.stringify({
+        files: { 'roadmap.json': { content: JSON.stringify({ milestones }, null, 2) } }
+      })
+    });
+    if (!res.ok) throw new Error(`GitHub API ${res.status}: ${res.statusText}`);
+    setSyncStatus('ok');
+    toast('Saved & synced ✓', 'success');
+  } catch(e) {
+    setSyncStatus('error');
+    toast('Save failed: ' + e.message, 'error');
+  }
+}
+
+// ── RENDER ────────────────────────────────────────────
+function renderAll() {
+  renderStats();
+  populateYears();
+  renderTimeline();
+}
+
+function renderStats() {
+  document.getElementById('stat-total').textContent    = milestones.length;
+  document.getElementById('stat-done').textContent     = milestones.filter(m => m.status === 'done').length;
+  document.getElementById('stat-progress').textContent = milestones.filter(m => m.status === 'in-progress').length;
+  document.getElementById('stat-upcoming').textContent = milestones.filter(m => m.status === 'upcoming' || m.status === 'planned').length;
+}
+
+function populateYears() {
+  const sel  = document.getElementById('year-select');
+  const curr = String(new Date().getFullYear());
+  const years = new Set(milestones.map(m => m.date?.slice(0,4)).filter(Boolean));
+  years.add(curr); years.add(String(+curr + 1));
+  const prev = sel.value || curr;
+  sel.innerHTML = [...years].sort().map(y => `<option value="${y}"${y===prev?' selected':''}>${y}</option>`).join('');
+}
+
+function getYear() { return document.getElementById('year-select').value || String(new Date().getFullYear()); }
+
+function renderTimeline() {
+  const year = getYear();
+  const tl   = document.getElementById('timeline');
+
+  if (milestones.length === 0) {
+    tl.innerHTML = `<div class="no-milestones">
+      <h3>No milestones yet</h3>
+      <p>Start building your roadmap — add your first milestone!</p>
+      <button class="btn btn-primary" onclick="openAddModal(null)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add First Milestone
+      </button>
+    </div>`;
+    return;
+  }
+
+  let html = '';
+  for (let m = 0; m < 12; m++) {
+    const key   = `${year}-${String(m+1).padStart(2,'0')}`;
+    const items = milestones.filter(ms => {
+      return ms.date === key && (currentFilter === 'all' || ms.status === currentFilter);
+    });
+    const hasItems    = items.length > 0;
+    const isCollapsed = collapsed[key] && hasItems;
+
+    html += `<div class="month-group">
+      <div class="month-header${hasItems?' has-milestones':''}" onclick="toggleMonth('${key}')">
+        <span class="month-label">${MONTHS[m]} ${year}</span>
+        <div class="month-line"></div>
+        ${hasItems ? `<span class="month-count">${isCollapsed?'▶ ':''}${items.length} milestone${items.length>1?'s':''}</span>` : ''}
+        <button class="btn btn-ghost btn-sm" style="flex-shrink:0"
+          onclick="event.stopPropagation();openAddModal('${key}')">+ Add</button>
+      </div>`;
+
+    if (!isCollapsed && hasItems) {
+      html += `<div class="milestones-list">` + items.map(ms => renderCard(ms)).join('') + `</div>`;
+    }
+    html += `</div>`;
+  }
+  tl.innerHTML = html;
+}
+
+function renderCard(ms) {
+  const notes   = ms.notes || '';
+  const LIMIT   = 200;
+  const isLong  = notes.length > LIMIT;
+  const preview = isLong ? notes.slice(0, LIMIT) + '…' : notes;
+
+  return `<div class="milestone-card status-${ms.status}" id="card-${ms.id}">
+    <div>
+      <div class="milestone-title">
+        ${esc(ms.title)}
+        <span class="status-badge badge-${ms.status}">${statusLabel(ms.status)}</span>
+      </div>
+      <div class="milestone-date">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        ${fmtMonth(ms.date)}
+      </div>
+      ${notes ? `
+        <div class="milestone-notes" id="notes-${ms.id}">${esc(preview)}</div>
+        ${isLong ? `<button class="expand-btn" data-id="${ms.id}" data-full="${esc(notes)}" data-expanded="false" onclick="toggleNotes(this)">Show more</button>` : ''}
+      ` : ''}
+    </div>
+    <div class="card-actions">
+      <button class="btn-icon" title="Edit" onclick="openEditModal('${ms.id}')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </button>
+      <button class="btn-icon" title="Delete" onclick="deleteMilestone('${ms.id}')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+      </button>
+    </div>
+  </div>`;
+}
+
+function toggleNotes(btn) {
+  const id       = btn.dataset.id;
+  const full     = btn.dataset.full;
+  const expanded = btn.dataset.expanded === 'true';
+  const el       = document.getElementById('notes-' + id);
+  if (expanded) {
+    el.textContent        = full.slice(0, 200) + '…';
+    btn.textContent       = 'Show more';
+    btn.dataset.expanded  = 'false';
+  } else {
+    el.textContent        = full;
+    btn.textContent       = 'Show less';
+    btn.dataset.expanded  = 'true';
+  }
+}
+
+function toggleMonth(key) {
+  collapsed[key] = !collapsed[key];
+  renderTimeline();
+}
+
+// ── FILTER ────────────────────────────────────────────
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderTimeline();
+}
+
+// ── MODAL ─────────────────────────────────────────────
+function openAddModal(prefill) {
+  editingId = null;
+  document.getElementById('modal-title').textContent = 'New Milestone';
+  document.getElementById('m-title').value  = '';
+  document.getElementById('m-date').value   = prefill || nowYYMM();
+  document.getElementById('m-status').value = 'planned';
+  document.getElementById('m-notes').value  = '';
+  document.getElementById('save-btn').textContent = 'Save Milestone';
+  document.getElementById('modal').style.display = 'flex';
+  setTimeout(() => document.getElementById('m-title').focus(), 60);
+}
+
+function openEditModal(id) {
+  const ms = milestones.find(m => m.id === id);
+  if (!ms) return;
+  editingId = id;
+  document.getElementById('modal-title').textContent = 'Edit Milestone';
+  document.getElementById('m-title').value  = ms.title;
+  document.getElementById('m-date').value   = ms.date;
+  document.getElementById('m-status').value = ms.status;
+  document.getElementById('m-notes').value  = ms.notes || '';
+  document.getElementById('save-btn').textContent = 'Update Milestone';
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal()         { document.getElementById('modal').style.display = 'none'; }
+function closeModalOnBg(e)    { if (e.target.id === 'modal') closeModal(); }
+
+async function saveMilestone() {
+  const title  = document.getElementById('m-title').value.trim();
+  const date   = document.getElementById('m-date').value;
+  const status = document.getElementById('m-status').value;
+  const notes  = document.getElementById('m-notes').value.trim();
+
+  if (!title) { toast('Please enter a title.', 'error'); document.getElementById('m-title').focus(); return; }
+  if (!date)  { toast('Please select a month.', 'error'); return; }
+
+  if (editingId) {
+    const idx = milestones.findIndex(m => m.id === editingId);
+    if (idx > -1) milestones[idx] = { ...milestones[idx], title, date, status, notes };
+  } else {
+    milestones.push({ id: uid(), title, date, status, notes, createdAt: new Date().toISOString() });
+  }
+
+  milestones.sort((a, b) => a.date.localeCompare(b.date));
+  closeModal();
+  renderAll();
+  await saveData();
+}
+
+async function deleteMilestone(id) {
+  if (!confirm('Delete this milestone? This cannot be undone.')) return;
+  milestones = milestones.filter(m => m.id !== id);
+  renderAll();
+  await saveData();
+}
+
+// ── HELPERS ───────────────────────────────────────────
+const uid      = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const nowYYMM  = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; };
+const fmtMonth = s  => { if(!s) return ''; const [y,m] = s.split('-'); return `${MONTHS[+m-1]} ${y}`; };
+const statusLabel = s => ({planned:'Planned','in-progress':'In Progress',upcoming:'Upcoming',done:'Done'}[s]||s);
+const esc = str => (str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function toast(msg, type='info') {
+  const wrap = document.getElementById('toast');
+  const el   = document.createElement('div');
+  el.className  = `toast-item ${type}`;
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.style.transition = 'opacity .3s';
+    el.style.opacity    = '0';
+    setTimeout(() => el.remove(), 320);
+  }, 3200);
+}
+
+// ── KEYBOARD ──────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeSettings(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+    if (document.getElementById('modal').style.display !== 'none') saveMilestone();
+  }
+});
+
+// ── INIT ──────────────────────────────────────────────
+checkSetup();
+</script>
+</body>
+</html>
